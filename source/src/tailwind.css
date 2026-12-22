@@ -1,0 +1,4 @@
+@import "tailwindcss/theme.css" theme(static);
+@import "tailwindcss/utilities.css" source(none);
+@source "./index.html";
+@theme { --*: initial; --spacing: 0.25rem; --breakpoint-md: 48rem; --breakpoint-lg: 64rem; }
