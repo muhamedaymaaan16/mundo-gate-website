@@ -8,7 +8,7 @@
 2. **Newton ExtraBold**: put `Newton-ExtraBold.woff2` (or `.otf`) in the `fonts` folder next to `index.html`. Until then, headings use Cairo ExtraBold and Saira SemiExpanded ExtraBold, and the browser console shows a harmless 404. Check that your license covers web use.
 3. **Aymoon's photo**: already inside `index.html`. To change it, replace `source/src/assets/aymoon.webp` and rebuild.
 4. **Contacts**: search for `201043148481`, `314 8481` and `mundogate@gmail.com` to confirm or change them everywhere. Tap each WhatsApp button once on a phone.
-5. **Domain**: make `og:image` a full URL and add a canonical link.
+5. **Domain**: the site is live on GitHub Pages at https://muhamedaymaaan16.github.io/mundo-gate-website/. If you connect your own domain, replace that address in `index.html` (canonical, `og:url`, `og:image`).
 6. Have the Terms and Privacy text reviewed by a lawyer.
 
 ## Changing content later
