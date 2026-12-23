@@ -43,6 +43,7 @@
 
   /* ---------- Country cards ----------
      Choosing a card fills the form and fires "mg:country", a hook for the future catalogs. */
+  let chose = false;
   function drawCountries() {
     const t = MG.msg[lang], svg = (box, cls, art) => `<svg class="${cls}" viewBox="${box}" aria-hidden="true">${art}</svg>`;
     $("places").replaceChildren(...MG.countries.filter(c => MG.art[c[0]]).map(([v, a], i) => {
@@ -56,9 +57,10 @@
     }));
     markCountry();
   }
-  /* The card of the country chosen in the form keeps the blue "selected" look */
+  /* The card of the country chosen on this visit keeps the blue "selected" look.
+     A country restored from the saved draft stays in the form, but its card is not marked until someone chooses. */
   function markCountry() {
-    const v = $("lead").elements.country.value;
+    const v = chose ? $("lead").elements.country.value : "";
     $$("#places [data-country]").forEach(a => {
       const on = a.dataset.country === v;
       a.parentNode.classList.toggle("on", on);
@@ -98,9 +100,17 @@
   }
   $$(".smap svg").forEach(s => { s.addEventListener("pointerover", pick); s.addEventListener("click", pick); });
 
+  /* Touch: the first tap on a country only selects it. A second tap, or a tap on its arrow, goes to the form.
+     With a mouse the card is already highlighted on hover, so one click is enough. */
+  let byTouch = false;
+  addEventListener("pointerdown", e => { byTouch = e.pointerType !== "mouse"; }, true);
+  addEventListener("keydown", () => { byTouch = false; }, true);
   document.addEventListener("click", e => {
+    const card = e.target.closest("#places li");
+    if (card && byTouch && !card.classList.contains("on") && !e.target.closest(".cat")) e.preventDefault();
     const c = e.target.closest("[data-country]")?.dataset.country, v = e.target.closest("[data-visa]")?.dataset.visa, s = e.target.closest("[data-service]")?.dataset.service;
     if (c && c !== "Spain" && form.elements.visa_type.value === "digital_nomad_spain") $("visa_nomad").checked = false; // another country was picked
+    if (c || v) chose = true;
     if (c) { before = undefined; form.elements.country.value = c; dispatchEvent(new CustomEvent("mg:country", { detail: c })); }
     if (v) form.elements.visa_type.value = v;
     if (s) form.elements.service.value = s;
@@ -181,6 +191,7 @@
   function edit() { if (!sent) return; sent = false; $("done").hidden = true; form.hidden = false; }
 
   form.addEventListener("input", e => {
+    if (/^(country|visa_type)$/.test(e.target.name)) chose = true;
     tie(); saveDraft(); live();
     // Re-check while typing, not on blur: a layout shift on blur can swallow the next click
     if (e.target.closest(".bad")) mark(e.target.name, check(e.target.name, read()));

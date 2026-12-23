@@ -54,7 +54,7 @@ button{cursor:pointer;background:none}
 .wa-icon{width:22px;height:22px;flex:none;fill:#fff}
 .wa-cta .btn{width:100%}#wa-note{margin-top:8px;color:#ffffffb8;font-size:14px;line-height:1.5;text-align:center}#wa-note bdi{display:block;font-variant-numeric:tabular-nums}
 .btn.line{background:none;border-color:var(--slate);border-width:1px}
-@media(hover:hover){
+@media(hover:hover) and (pointer:fine){
   .btn:hover{background:#FF9433}
   .btn.ghost:hover{background:rgb(255 255 255 / .1);box-shadow:none}
   .btn.line:hover{background:var(--navy);color:#fff;box-shadow:none}
@@ -357,7 +357,7 @@ footer a{color:#fff}footer p{margin-top:4px}
 .places li.touch,.types a.touch,.other.touch{transform:translateY(-4px);transition-delay:0s}
 .types a.touch,.other.touch,.faq details.touch{outline:2px solid var(--sky);outline-offset:-2px}
 .places li.touch::after,.places li.touch .go{opacity:1}.places li.touch .go{transform:none}.places li.touch .sketch{transform:scale(1.06)}
-@media(hover:hover){
+@media(hover:hover) and (pointer:fine){
   .card:hover,.glass:hover,.types a:hover,.split:hover,.places li:hover,.other:hover{transform:translateY(-4px);transition-delay:0s}
   .types a:hover,.other:hover,.faq details:hover{outline:2px solid var(--sky);outline-offset:-2px}
   .places li:hover .sketch{transform:scale(1.06)}
