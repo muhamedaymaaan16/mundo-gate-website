@@ -230,29 +230,32 @@ html[dir=ltr] .spain{background:radial-gradient(circle max(34vw,320px) at 88% 16
 .seg .seg-w{grid-column:1/-1}
 
 /* ---------- Destinations ---------- */
-.places{display:grid;grid-template-columns:repeat(6,1fr);gap:20px;margin-top:44px}
-#countries{background:radial-gradient(circle max(44vw,380px) at 100% 0,#0190e726,transparent 72%),radial-gradient(circle max(30vw,280px) at 0 100%,#fe7d0214,transparent 72%),#EAF4FC}
-.places li{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-height:138px;padding:16px;background:#fff;border-radius:18px;box-shadow:0 0 0 1px #0162bb14,0 2px 4px #0b1f3a0d,0 10px 22px -8px #0162bb33,0 26px 40px -26px #0b1f3a40}
-.flag{flex:none;width:42px;height:28px;border-radius:5px;box-shadow:0 0 0 1px #0b1f3a26,0 3px 6px #0b1f3a33;overflow:hidden}
+/* One set of values for all cards: change them here only */
+#countries{
+  --card-shadow:0 1px 2px rgba(15,23,42,.04),0 8px 20px rgba(15,23,42,.06);
+  --card-radius:18px;--card-pad:16px;--card-gap:20px;
+  background:radial-gradient(circle max(44vw,380px) at 100% 0,#0190e726,transparent 72%),radial-gradient(circle max(30vw,280px) at 0 100%,#fe7d0214,transparent 72%),#EAF4FC;
+}
+.places{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--card-gap);margin-top:44px}
+.places li{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:flex-start;gap:6px;width:100%;aspect-ratio:5/4;min-height:134px;padding:var(--card-pad);background:#fff;border-radius:var(--card-radius);box-shadow:var(--card-shadow)}
+.flag{flex:none;width:42px;height:28px;border-radius:5px;box-shadow:0 0 0 1px rgba(15,23,42,.1);overflow:hidden}
 .places a{font:800 18px/1.35 var(--head);color:var(--navy);text-decoration:none}
-.places a:not(.cat)::after{content:"";position:absolute;inset:0;z-index:2;border-radius:18px}
+.places a:not(.cat)::after{content:"";position:absolute;inset:0;z-index:2;border-radius:var(--card-radius)}
 .places a:focus-visible{outline:0}.places li:has(a:focus-visible){outline:3px solid var(--orange);outline-offset:4px}
-.sketch{position:absolute;inset-inline-end:0;bottom:0;width:94px;height:auto;border-end-end-radius:18px;transform-origin:50% 100%;-webkit-mask:linear-gradient(to left,#000 90%,transparent);mask:linear-gradient(to left,#000 90%,transparent)}
-[dir=rtl] .sketch{-webkit-mask-image:linear-gradient(to right,#000 90%,transparent);mask-image:linear-gradient(to right,#000 90%,transparent)}
-.places a{position:static}.places a:not(.cat){text-shadow:0 0 6px #fff,0 0 6px #fff;isolation:auto}
-.sketch .a{fill:#C9E2F5}.sketch .b{fill:var(--blue)}.sketch .c{fill:var(--sky)}.sketch .o{fill:var(--orange)}.sketch .w{fill:#fff;animation:none}.sketch .s{stroke:#C3D3E3}.sketch .ln{fill:none;stroke:var(--slate);stroke-width:3}
-.sketch .n{fill:var(--navy)}.sketch .lo{fill:none;stroke:var(--orange);stroke-width:3}
-.places li{isolation:isolate}.skyline{position:absolute;z-index:-1;inset-inline-end:0;bottom:0;width:min(100%,200px);height:auto;border-end-end-radius:18px;-webkit-mask:linear-gradient(to left,#000 45%,transparent);mask:linear-gradient(to left,#000 45%,transparent)}
+/* Landmark and skyline: the same share of the card everywhere, on the same ground line */
+.sketch,.skyline{position:absolute;z-index:-1;inset-inline-end:0;bottom:0;height:auto;border-end-end-radius:var(--card-radius)}
+.sketch{width:54%;transform-origin:50% 100%}
+.skyline{width:100%;-webkit-mask:linear-gradient(to left,#000 45%,transparent);mask:linear-gradient(to left,#000 45%,transparent)}
 [dir=rtl] .skyline{-webkit-mask-image:linear-gradient(to right,#000 45%,transparent);mask-image:linear-gradient(to right,#000 45%,transparent)}
+.sketch .a{fill:#C9E2F5}.sketch .b{fill:var(--blue)}.sketch .c{fill:var(--sky)}.sketch .o{fill:var(--orange)}.sketch .w{fill:#fff;animation:none}.sketch .s{stroke:#C3D3E3}.sketch .ln{fill:none;stroke:var(--slate);stroke-width:3}.sketch .lo{fill:none;stroke:var(--orange);stroke-width:3}
 .skyline .k{fill:#E3F1FC}.skyline .k2{fill:#D3E8F9}
-/* Selected or hovered card: blue outline and arrow badge */
-.places li::after{content:"";position:absolute;inset:0;border:2px solid var(--sky);border-radius:18px;opacity:0;transition:opacity .3s;pointer-events:none}
-.go{position:absolute;pointer-events:none;opacity:0;fill:none;stroke-linecap:round;stroke-linejoin:round;transition:opacity .3s,transform .5s var(--e)}
-.go{top:10px;inset-inline-end:10px;width:28px;height:28px;transform:scale(.6);stroke:#fff;stroke-width:2.2}.go circle{fill:var(--sky);stroke:none}
+/* Selected or hovered card: blue outline and arrow badge, same shadow as the rest */
+.places li::after{content:"";position:absolute;inset:0;border:2px solid var(--sky);border-radius:var(--card-radius);opacity:0;transition:opacity .3s;pointer-events:none}
+.go{position:absolute;top:var(--card-pad);inset-inline-end:var(--card-pad);width:28px;height:28px;pointer-events:none;opacity:0;transform:scale(.6);fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:opacity .3s,transform .5s var(--e)}.go circle{fill:var(--sky);stroke:none}
 .places li.on::after,.places li.on .go{opacity:1}.places li.on .go{transform:none}
 .feat{position:absolute;top:-13px;inset-inline-start:14px;background:var(--orange);font-size:14px;font-weight:600;line-height:1.5;padding:2px 10px;border-radius:7px}
 .cat{position:relative!important;z-index:3;font:600 15px var(--body)!important;color:var(--blue)!important;text-decoration:underline!important}
-.other{display:flex;flex-wrap:wrap;gap:4px 18px;justify-content:center;margin-top:18px;padding:16px 20px;border:1px solid #8d9aae80;border-radius:14px;background:#e6ecf3cc;color:var(--navy);text-decoration:none;text-align:center}
+.other{display:flex;flex-wrap:wrap;gap:4px 18px;justify-content:center;margin-top:var(--card-gap);padding:16px 20px;border-radius:var(--card-radius);background:#fff;box-shadow:var(--card-shadow);color:var(--navy);text-decoration:none;text-align:center}
 .other b{font-weight:600;color:var(--blue);text-decoration:underline;text-underline-offset:4px}
 
 /* ---------- Steps ---------- */
@@ -374,8 +377,9 @@ footer a{color:#fff}footer p{margin-top:4px}
 .card.pre,.places li.pre{transition:opacity .8s var(--e) calc(var(--i,0)*70ms),transform .8s var(--e) calc(var(--i,0)*70ms),box-shadow .5s var(--e)}
 .sketch{transition:transform .6s var(--e)}
 @media(hover:hover){
-  .card:hover,.types a:hover,.split:hover,.places li:hover,.other:hover{transform:translateY(-6px);box-shadow:var(--lift);transition-delay:0s}
-  .places li:hover .sketch{transform:scale(1.12)}
+  .card:hover,.types a:hover,.split:hover,.places li:hover,.other:hover{transform:translateY(-6px);transition-delay:0s}
+  .card:hover,.types a:hover,.split:hover{box-shadow:var(--lift)}
+  .places li:hover .sketch{transform:scale(1.06)}
   .places li:hover::after,.places li:hover .go{opacity:1}.places li:hover .go{transform:none}
   .faq details:hover{box-shadow:var(--lift)}
 }
@@ -386,7 +390,7 @@ footer a{color:#fff}footer p{margin-top:4px}
   nav{display:none;position:absolute;top:100%;inset-inline:0;background:var(--cloud);box-shadow:var(--lift);flex-direction:column;padding:10px 18px 18px}
   nav.open{display:flex}nav a{padding:13px 10px;font-size:18px}
 }
-@media(max-width:1100px){.places{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:1100px){.places{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:900px){
   .res-head,.spec,.res,.about,.form-grid,.panel,.bento,.card.wide,.excluded{grid-template-columns:minmax(0,1fr)}
   .full{grid-row:auto}.card.wide{gap:18px}.note{padding:18px 0 0;border:0;border-top:1px solid var(--rule)}
@@ -404,8 +408,7 @@ footer a{color:#fff}footer p{margin-top:4px}
   .smap text{font-size:29px;stroke-width:7px}.pin text{display:none}.pin.on text{display:block}.reqs dl{grid-template-columns:minmax(0,1fr)}
   form,.ticks{grid-template-columns:minmax(0,1fr)}
   .tabs{grid-template-columns:1fr 1fr}
-  .places{grid-template-columns:1fr 1fr;gap:16px 14px}.places li{flex-direction:row;min-height:122px;padding:14px 12px;align-items:flex-start;gap:9px}.flag{width:36px;height:24px;margin-top:2px}.places a{font-size:16px}.sketch{width:88px}.skyline{width:88%}
-  html[lang=en] .places li{flex-direction:column;gap:5px;min-height:136px}
+  #countries{--card-gap:16px;--card-pad:14px}.places{grid-template-columns:repeat(2,minmax(0,1fr))}.places a{font-size:17px}
   .line-list li{grid-template-columns:20px 1fr}.line-list time{grid-column:2}
   .steps{grid-template-columns:minmax(0,1fr);row-gap:0}
   .steps li{display:grid;grid-template-columns:64px 1fr;column-gap:18px;padding:0 0 32px;align-content:start}
@@ -985,21 +988,21 @@ MG.art = {
   "Hungary": { s:"domes", f:'<path fill="#CE2939" d="M0 0h30v7H0z"/><path fill="#fff" d="M0 6.700h30v7H0z"/><path fill="#477050" d="M0 13.300h30V20H0z"/>',
     a:'<path class="c" d="M4 80V52h112v28z"/><path class="b" d="M44 52V38a16 16 0 0 1 32 0v14zM58 22h4V6h-4zM14 52l4-24 4 24zM98 52l4-24 4 24zM30 52l3-16 3 16zM84 52l3-16 3 16z"/><path class="w" d="M10 60h4v12h-4zM20 60h4v12h-4zM30 60h4v12h-4zM40 60h4v12h-4zM76 60h4v12h-4zM86 60h4v12h-4zM96 60h4v12h-4zM106 60h4v12h-4zM54 80V66a6 6 0 0 1 12 0v14zM52 40h3v10h-3zM58.500 40h3v10h-3zM65 40h3v10h-3z"/><path class="o" d="M60 0l3 8h-6z"/>' },
   "Sweden": { s:"town", f:'<path fill="#006AA7" d="M0 0h30v20H0z"/><path fill="#FECC00" d="M9 0h4v8h17v4H13v8H9v-8H0V8h9z"/>',
-    a:'<path class="a" d="M0 72h120v8H0z"/><path class="c" d="M8 72V48h66v24z"/><path class="b" d="M74 72V22h22v50zM6 48l8-8h54l8 8z"/><path class="c" d="M77 24v-6h16v6z"/><path class="w" d="M14 72V60a4 4 0 0 1 8 0v12zM27 72V60a4 4 0 0 1 8 0v12zM40 72V60a4 4 0 0 1 8 0v12zM53 72V60a4 4 0 0 1 8 0v12zM80 30h3v8h-3zM87 30h3v8h-3zM80 46h3v8h-3zM87 46h3v8h-3z"/><path class="o" d="M77 18 84 0h2l7 18z"/>' },
+    a:'<g transform="translate(2 0) scale(1.11)"><path class="c" d="M8 72V48h66v24z"/><path class="b" d="M74 72V22h22v50zM6 48l8-8h54l8 8z"/><path class="c" d="M77 24v-6h16v6z"/><path class="w" d="M14 72V60a4 4 0 0 1 8 0v12zM27 72V60a4 4 0 0 1 8 0v12zM40 72V60a4 4 0 0 1 8 0v12zM53 72V60a4 4 0 0 1 8 0v12zM80 30h3v8h-3zM87 30h3v8h-3zM80 46h3v8h-3zM87 46h3v8h-3z"/><path class="o" d="M77 18 84 0h2l7 18z"/></g>' },
   "Netherlands": { s:"town", f:'<path fill="#AE1C28" d="M0 0h30v7H0z"/><path fill="#fff" d="M0 6.700h30v7H0z"/><path fill="#21468B" d="M0 13.300h30V20H0z"/>',
-    a:'<path class="o" d="M4 76V34h4v-6h4v-6h8v6h4v6h4v42z"/><path class="c" d="M30 76V30q12 0 12-14 0 14 12 14v46z"/><path class="o" d="M56 76V36l12-14 12 14v40z"/><path class="b" d="M82 76V28h5v-6h4v-6h8v6h4v6h5v48z"/><path class="w" d="M9 40h5v9H9zM18 40h5v9h-5zM9 56h5v9H9zM18 56h5v9h-5zM35 38h5v9h-5zM44 38h5v9h-5zM35 56h5v9h-5zM44 56h5v9h-5zM61 42h5v9h-5zM70 42h5v9h-5zM61 58h5v9h-5zM70 58h5v9h-5zM88 36h5v9h-5zM97 36h5v9h-5zM88 54h5v9h-5zM97 54h5v9h-5z"/><path class="a" d="M0 76h120v4H0z"/>' },
+    a:'<g transform="translate(-2 -5.1) scale(1.12)"><path class="o" d="M4 76V34h4v-6h4v-6h8v6h4v6h4v42z"/><path class="c" d="M30 76V30q12 0 12-14 0 14 12 14v46z"/><path class="o" d="M56 76V36l12-14 12 14v40z"/><path class="b" d="M82 76V28h5v-6h4v-6h8v6h4v6h5v48z"/><path class="w" d="M9 40h5v9H9zM18 40h5v9h-5zM9 56h5v9H9zM18 56h5v9h-5zM35 38h5v9h-5zM44 38h5v9h-5zM35 56h5v9h-5zM44 56h5v9h-5zM61 42h5v9h-5zM70 42h5v9h-5zM61 58h5v9h-5zM70 58h5v9h-5zM88 36h5v9h-5zM97 36h5v9h-5zM88 54h5v9h-5zM97 54h5v9h-5z"/></g>' },
   "Greece": { s:"hills", f:'<path fill="#0D5EAF" d="M0 0h30v20H0z"/><path fill="#fff" d="M11 2.200h19v2.200H11zM11 6.700h19v2.200H11zM0 11.100h30v2.200H0zM0 15.600h30v2.200H0zM4.400 0h2.200v11.100H4.400zM0 4.400h11.100v2.200H0z"/>',
-    a:'<path class="a" d="M0 50q30-18 60-6t60-8v44H0z"/><path class="w s" d="M10 80V54h30v26zM44 80V44h34v36zM82 80V58h32v22z"/><path class="b" d="M46 44a15 15 0 0 1 30 0zM13 54a12 12 0 0 1 24 0z"/><path class="c" d="M88 58a10 10 0 0 1 20 0z"/><path class="o" d="M60 20h2v10h-2zM57 23h8v2h-8z"/><path class="b" d="M56 80V66a5 5 0 0 1 10 0v14zM22 80V70a4 4 0 0 1 8 0v10zM94 80V72a4 4 0 0 1 8 0v8z"/>' },
+    a:'<g transform="translate(-8 -8) scale(1.1)"><path class="w s" d="M10 80V54h30v26zM44 80V44h34v36zM82 80V58h32v22z"/><path class="b" d="M46 44a15 15 0 0 1 30 0zM13 54a12 12 0 0 1 24 0z"/><path class="c" d="M88 58a10 10 0 0 1 20 0z"/><path class="o" d="M60 20h2v10h-2zM57 23h8v2h-8z"/><path class="b" d="M56 80V66a5 5 0 0 1 10 0v14zM22 80V70a4 4 0 0 1 8 0v10zM94 80V72a4 4 0 0 1 8 0v8z"/></g>' },
   "Austria": { s:"alps", f:'<path fill="#EF3340" d="M0 0h30v20H0z"/><path fill="#fff" d="M0 6.700h30v6.600H0z"/>',
     a:'<path class="a" d="M0 80l26-40 18 22 28-46 48 64z"/><path class="w" d="M72 16l-9 15 6-2 4 5 5-5 6 2z"/><path class="c" d="M30 80V56h40v24z"/><path class="b" d="M26 58l8-14h32l8 14zM72 80V34h14v46z"/><path class="o" d="M69 34 78 4h2l9 30zM33 42h34v3H33z"/><path class="c" d="M70 34h18v4H70z"/><path class="w" d="M76 46h6v8h-6zM36 64h5v9h-5zM47 64h5v9h-5zM58 64h5v9h-5z"/>' },
   "Switzerland": { s:"alps", f:'<path fill="#DA291C" d="M0 0h30v20H0z"/><path fill="#fff" d="M13 4h4v4h4v4h-4v4h-4v-4H9V8h4z"/>',
-    a:'<path class="a" d="M0 80l22-30 16 14 20-20 62 36z"/><path class="b" d="M30 80 62 26l8-20 12 26 34 48z"/><path class="c" d="M70 6l12 26 34 48H78l-8-30z"/><path class="w s" d="M70 6l12 26-7-4-4 10-5-9-6 1 2-4z"/><path class="o" d="M9 80V66L22 55l13 11v14z"/><path class="n" d="M5 67 22 52l17 15-2 3-15-13L7 70z"/><path class="w" d="M13 70h6v5h-6zM24 80v-9h6v9z"/>' },
+    a:'<path class="a" d="M0 80l22-30 16 14 20-20 62 36z"/><path class="b" d="M30 80 62 26l8-20 12 26 34 48z"/><path class="c" d="M70 6l12 26 34 48H78l-8-30z"/><path class="w s" d="M70 6l12 26-7-4-4 10-5-9-6 1 2-4z"/><path class="o" d="M9 80V66L22 55l13 11v14z"/><path class="b" d="M5 67 22 52l17 15-2 3-15-13L7 70z"/><path class="w" d="M13 70h6v5h-6zM24 80v-9h6v9z"/>' },
   "Portugal": { s:"hills", f:'<path fill="#DA291C" d="M0 0h30v20H0z"/><path fill="#046A38" d="M0 0h12v20H0z"/><circle cx="12" cy="10" r="4" fill="#FFE900"/><circle cx="12" cy="10" r="2.200" fill="#DA291C"/>',
     a:'<path class="a" d="M4 72V34l14-10 14 10v38zM86 72V28l15-10 15 10v44z"/><path class="c" d="M0 14h120v2H0z"/><path class="b" d="M58 28 66 16h3l-7 12z"/><path class="o" d="M24 34q0-6 6-6h60q6 0 6 6v32H24z"/><path class="b" d="M22 31q0-5 5-5h66q5 0 5 5v2H22z"/><path class="w" d="M30 37h13v12H30zM47 37h12v12H47zM62 37h12v12H62zM78 37h12v12H78z"/><path class="b" d="M24 53h72v3H24z"/><circle class="w" cx="60" cy="61" r="3"/><path class="b" d="M22 66h76v6H22z"/><circle class="b" cx="42" cy="74" r="6"/><circle class="b" cx="78" cy="74" r="6"/>' },
   "Poland": { s:"town", f:'<path fill="#fff" d="M0 0h30v20H0z"/><path fill="#DC143C" d="M0 10h30v10H0z"/>',
     a:'<path class="a" d="M0 80V56h20v24zM102 80V52h18v28z"/><path class="c" d="M36 80V46l22-16 24 16v34z"/><path class="b" d="M18 80V26h20v54zM80 80V34h20v46z"/><path class="b" d="M80 34a10 10 0 0 1 20 0z"/><path class="o" d="M15 27 27 0h2l12 27z"/><path class="w" d="M25 34h6v10h-6zM25 52h6v10h-6zM87 42h6v10h-6zM87 58h6v10h-6zM54 80V66a6 6 0 0 1 12 0v14zM56 46h8v10h-8z"/>' },
   "Belgium": { s:"hills", f:'<path d="M0 0h10v20H0z"/><path fill="#FAE042" d="M10 0h10v20H10z"/><path fill="#ED2939" d="M20 0h10v20H20z"/>',
-    a:'<path class="a" d="M0 76q60-10 120 0v4H0z"/><path class="ln" d="M60 10 34 26v26l26 16 26-16V26zM60 10v58M34 26l52 26M86 26 34 52M60 68 48 79M60 68l12 11"/><path class="lo" d="M60 10v29L34 52M60 39l26-13"/><circle class="o" cx="60" cy="10" r="9"/><circle class="c" cx="34" cy="26" r="9"/><circle class="o" cx="86" cy="26" r="9"/><circle class="b" cx="60" cy="39" r="10"/><circle class="o" cx="34" cy="52" r="9"/><circle class="b" cx="86" cy="52" r="9"/><circle class="c" cx="60" cy="67" r="9"/>' }
+    a:'<path class="ln" d="M60 10 34 26v26l26 16 26-16V26zM60 10v58M34 26l52 26M86 26 34 52M60 68 48 79M60 68l12 11"/><path class="lo" d="M60 10v29L34 52M60 39l26-13"/><circle class="o" cx="60" cy="10" r="9"/><circle class="c" cx="34" cy="26" r="9"/><circle class="o" cx="86" cy="26" r="9"/><circle class="b" cx="60" cy="39" r="10"/><circle class="o" cx="34" cy="52" r="9"/><circle class="b" cx="86" cy="52" r="9"/><circle class="c" cx="60" cy="67" r="9"/>' }
 };
 
 MG.governorates = [["Cairo","القاهرة"],["Giza","الجيزة"],["Alexandria","الإسكندرية"],["Qalyubia","القليوبية"],["Dakahlia","الدقهلية"],["Sharqia","الشرقية"],["Gharbia","الغربية"],["Monufia","المنوفية"],["Beheira","البحيرة"],["Kafr El Sheikh","كفر الشيخ"],["Damietta","دمياط"],["Port Said","بورسعيد"],["Ismailia","الإسماعيلية"],["Suez","السويس"],["Faiyum","الفيوم"],["Beni Suef","بني سويف"],["Minya","المنيا"],["Asyut","أسيوط"],["Sohag","سوهاج"],["Qena","قنا"],["Luxor","الأقصر"],["Aswan","أسوان"],["Red Sea","البحر الأحمر"],["New Valley","الوادي الجديد"],["Matrouh","مطروح"],["North Sinai","شمال سيناء"],["South Sinai","جنوب سيناء"]];
