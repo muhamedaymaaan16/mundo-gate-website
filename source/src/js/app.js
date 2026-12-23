@@ -65,6 +65,23 @@
       on ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current");
     });
   }
+  /* Phones have no hover: the card under the finger gets the same look, and it follows the finger while scrolling */
+  const touchable = ".places li,.types a,.other,.faq details";
+  let held = null, letGo;
+  function hold(card) {
+    clearTimeout(letGo);
+    if (card === held) return;
+    held?.classList.remove("touch");
+    held = card; held?.classList.add("touch");
+  }
+  const underFinger = e => { const t = e.touches[0]; hold(document.elementFromPoint(t.clientX, t.clientY)?.closest(touchable) || null); };
+  const release = () => { clearTimeout(letGo); letGo = setTimeout(hold, 700, null); };
+  addEventListener("touchstart", underFinger, { passive: true });
+  addEventListener("touchmove", underFinger, { passive: true });
+  addEventListener("touchend", release); addEventListener("touchcancel", release);
+  /* Resting a finger on a card shows it as chosen instead of opening the browser's link menu */
+  addEventListener("contextmenu", e => { if (held && e.target.closest(".places li,.types a,.other")) e.preventDefault(); });
+
   /* Specialisation map: hover or tap a core country, then start its file from the caption */
   let picked = "";
   const countryName = v => MG.countries.find(c => c[0] === v)[lang === "ar" ? 1 : 0];

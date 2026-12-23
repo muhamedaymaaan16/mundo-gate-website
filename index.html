@@ -373,6 +373,11 @@ footer a{color:#fff}footer p{margin-top:4px}
 .card,.glass,.types a,.split,.places li,.other,.faq details{transition:transform .5s var(--e)}
 .card.pre,.glass.pre,.places li.pre{transition:opacity .8s var(--e) calc(var(--i,0)*70ms),transform .8s var(--e) calc(var(--i,0)*70ms)}
 .sketch{transition:transform .6s var(--e)}
+/* The same look under a finger on touch screens (class set in app.js) */
+.places li,.types a,.other{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.places li.touch,.types a.touch,.other.touch{transform:translateY(-4px);transition-delay:0s}
+.types a.touch,.other.touch,.faq details.touch{outline:2px solid var(--sky);outline-offset:-2px}
+.places li.touch::after,.places li.touch .go{opacity:1}.places li.touch .go{transform:none}.places li.touch .sketch{transform:scale(1.06)}
 @media(hover:hover){
   .card:hover,.glass:hover,.types a:hover,.split:hover,.places li:hover,.other:hover{transform:translateY(-4px);transition-delay:0s}
   .types a:hover,.other:hover,.faq details:hover{outline:2px solid var(--sky);outline-offset:-2px}
@@ -1487,6 +1492,23 @@ MG.tools = (() => {
       on ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current");
     });
   }
+  /* Phones have no hover: the card under the finger gets the same look, and it follows the finger while scrolling */
+  const touchable = ".places li,.types a,.other,.faq details";
+  let held = null, letGo;
+  function hold(card) {
+    clearTimeout(letGo);
+    if (card === held) return;
+    held?.classList.remove("touch");
+    held = card; held?.classList.add("touch");
+  }
+  const underFinger = e => { const t = e.touches[0]; hold(document.elementFromPoint(t.clientX, t.clientY)?.closest(touchable) || null); };
+  const release = () => { clearTimeout(letGo); letGo = setTimeout(hold, 700, null); };
+  addEventListener("touchstart", underFinger, { passive: true });
+  addEventListener("touchmove", underFinger, { passive: true });
+  addEventListener("touchend", release); addEventListener("touchcancel", release);
+  /* Resting a finger on a card shows it as chosen instead of opening the browser's link menu */
+  addEventListener("contextmenu", e => { if (held && e.target.closest(".places li,.types a,.other")) e.preventDefault(); });
+
   /* Specialisation map: hover or tap a core country, then start its file from the caption */
   let picked = "";
   const countryName = v => MG.countries.find(c => c[0] === v)[lang === "ar" ? 1 : 0];

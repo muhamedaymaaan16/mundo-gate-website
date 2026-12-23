@@ -352,6 +352,11 @@ footer a{color:#fff}footer p{margin-top:4px}
 .card,.glass,.types a,.split,.places li,.other,.faq details{transition:transform .5s var(--e)}
 .card.pre,.glass.pre,.places li.pre{transition:opacity .8s var(--e) calc(var(--i,0)*70ms),transform .8s var(--e) calc(var(--i,0)*70ms)}
 .sketch{transition:transform .6s var(--e)}
+/* The same look under a finger on touch screens (class set in app.js) */
+.places li,.types a,.other{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.places li.touch,.types a.touch,.other.touch{transform:translateY(-4px);transition-delay:0s}
+.types a.touch,.other.touch,.faq details.touch{outline:2px solid var(--sky);outline-offset:-2px}
+.places li.touch::after,.places li.touch .go{opacity:1}.places li.touch .go{transform:none}.places li.touch .sketch{transform:scale(1.06)}
 @media(hover:hover){
   .card:hover,.glass:hover,.types a:hover,.split:hover,.places li:hover,.other:hover{transform:translateY(-4px);transition-delay:0s}
   .types a:hover,.other:hover,.faq details:hover{outline:2px solid var(--sky);outline-offset:-2px}
