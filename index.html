@@ -324,7 +324,7 @@ select{-webkit-appearance:none;appearance:none;background:#fff url("data:image/s
 .check{display:flex;gap:12px;align-items:flex-start;padding-block:8px;cursor:pointer}.check input{flex:none;width:22px;height:22px;margin:4px 0 0;accent-color:var(--blue)}
 .f>label:not(.check),.f legend{display:block;font-weight:600;padding:0;margin-bottom:6px}
 .f small{display:block;font-size:15px;color:var(--muted);margin-top:5px;line-height:1.5}
-.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.seg label{position:relative}.seg-4{grid-template-columns:repeat(4,1fr)}.seg-4 span{height:100%;padding:6px 8px;text-align:center;line-height:1.35}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.seg label{position:relative}.seg-5{grid-template-columns:repeat(6,1fr)}.seg-5 label{grid-column:span 2}.seg-5 label:nth-child(n+4){grid-column:span 3}.seg-5 span{height:100%;padding:6px 8px;text-align:center;line-height:1.35}
 .seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
 .seg span{display:grid;place-items:center;min-height:52px;border:1px solid var(--slate);border-radius:10px;transition:background .2s,color .2s,transform .3s var(--e)}
 .seg input:checked+span{background:#E9F5FE;border-color:var(--sky);box-shadow:inset 0 0 0 1px var(--sky);font-weight:600}.seg input:active+span{transform:scale(.97)}
@@ -422,7 +422,7 @@ footer a{color:#fff}footer p{margin-top:4px}
 }
 @media(prefers-reduced-motion:reduce){*,::before,::after{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 @media print{.pre{opacity:1!important;transform:none!important}}
-@media(max-width:640px){.seg-4{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.seg-5{grid-template-columns:1fr 1fr}.seg-5 label:nth-child(n){grid-column:auto}.seg-5 label:last-child{grid-column:1/-1}.seg-5 span{padding-inline:4px;font-size:16px}}
 [hidden]{display:none!important}
 </style>
 <!-- Tailwind CSS utilities used in this page (generated) -->
@@ -850,7 +850,7 @@ footer a{color:#fff}footer p{margin-top:4px}
       <p class="intro" data-r data-i18n="form_intro">املا البيانات وشوف رسالة الواتساب بتتكتب قدامك. إنت بس تدوس إرسال.</p></div>
     <div class="form-grid">
     <form id="lead" novalidate>
-      <fieldset class="f wide"><legend data-i18n="f_srv">محتاج مننا إيه؟</legend><div class="seg seg-4"><label><input type="radio" id="srv_full" name="service" value="full" required><span data-i18n="s_full">ملف كامل</span></label><label><input type="radio" id="srv_app" name="service" value="appointment"><span data-i18n="s_app">موعد فقط</span></label><label><input type="radio" id="srv_rev" name="service" value="review"><span data-i18n="s_rev">مراجعة ملف جاهز</span></label><label><input type="radio" id="srv_con" name="service" value="consultation"><span data-i18n="s_con">استشارة</span></label></div></fieldset>
+      <fieldset class="f wide"><legend data-i18n="f_srv">محتاج مننا إيه؟</legend><div class="seg seg-5"><label><input type="radio" id="srv_full" name="service" value="full" required><span data-i18n="s_full">ملف كامل</span></label><label><input type="radio" id="srv_both" name="service" value="full_appointment"><span data-i18n="s_both">ملف كامل + موعد</span></label><label><input type="radio" id="srv_app" name="service" value="appointment"><span data-i18n="s_app">موعد فقط</span></label><label><input type="radio" id="srv_rev" name="service" value="review"><span data-i18n="s_rev">مراجعة ملف جاهز</span></label><label><input type="radio" id="srv_con" name="service" value="consultation"><span data-i18n="s_con">استشارة</span></label></div></fieldset>
       <div class="f"><label for="full_name" data-i18n="f_name">الاسم بالكامل</label><input id="full_name" name="full_name" autocomplete="name" maxlength="100" required></div>
       <div class="f"><label for="whatsapp" data-i18n="f_wa">رقم الواتساب</label><input id="whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="01X XXXX XXXX" maxlength="22" required></div>
       <div class="f"><label for="country" data-i18n="f_country">بلد السفر الأساسي</label><select id="country" name="country" required></select><small id="h-country" data-i18n="h_country">لو دولة تانية، اكتب اسمها في الملاحظات</small><small id="h-nomad" data-i18n="h_nomad" role="status" hidden>إقامة الديجيتال نوماد خاصة بإسبانيا، فاخترناها لك</small></div>
@@ -1110,6 +1110,7 @@ MG.en = {
   f_visa: "Visa type",
   f_srv: "What do you need from us?",
   s_full: "Full file",
+  s_both: "Full file + appointment",
   s_app: "Appointment only",
   s_rev: "Review of a ready file",
   s_con: "Consultation",
@@ -1254,7 +1255,7 @@ ar:{lang:"English",choose:"اختار",required:"الخانة دي مطلوبة"
 none:["جاوب على 3 أسئلة وتعرف","تاريخ السفر، والباسبور، وشنجن قبل كده."],feat:"وجهة مميزة",catalog:"شوف الكتالوج",mapPick:c=>`جهّز ملف ${c}`,empty:"ابدأ اكتب، والرسالة هتظهر هنا.",con:"أهلاً Mundo Gate، عايز أستفسر عن استشارة التأشيرة.",rev:"أهلاً Mundo Gate، عندي ملف جاهز وعايز أراجعه.",app:"أهلاً Mundo Gate، عايز أستفسر عن المساعدة في حجز الموعد.",
 hello:"أهلاً Mundo Gate، عايز أعرف أكتر عن تجهيز ملف شنجن.",intro:"أهلاً Mundo Gate، دي بياناتي لتقييم حالتي:",
 l:{full_name:"الاسم",whatsapp:"واتساب",email:"الإيميل",service:"الخدمة المطلوبة",visa_type:"نوع الفيزا",country:"بلد السفر",travel_date:"تاريخ السفر",travelers_count:"عدد المسافرين",prev_schengen:"شنجن قبل كده",valid_passport:"باسبور ساري",governorate:"المحافظة",notes:"ملاحظات",lead_segment:"تصنيف الطلب"},
-v:{full:"ملف كامل",appointment:"موعد فقط",review:"مراجعة ملف جاهز",consultation:"استشارة",yes:"أيوه",no:"لأ",tourist:"شنجن سياحة",business:"شنجن بيزنس",digital_nomad_spain:"إقامة ديجيتال نوماد في إسبانيا"},
+v:{full:"ملف كامل",full_appointment:"ملف كامل + موعد",appointment:"موعد فقط",review:"مراجعة ملف جاهز",consultation:"استشارة",yes:"أيوه",no:"لأ",tourist:"شنجن سياحة",business:"شنجن بيزنس",digital_nomad_spain:"إقامة ديجيتال نوماد في إسبانيا"},
 seg:{"Ready":["جاهز تبدأ","وقتك مناسب والأساسيات موجودة. الخطوة الجاية نراجع ورقك."],"Needs Preparation":["محتاج تحضير","في حاجات لازم تتظبط الأول، زي الباسبور أو تقوية الملف. ابدأ بدري أحسن."],"Urgent":["مستعجل","السفر قريب، وكل يوم بيفرق. كلمنا دلوقتي عشان نبدأ في الملف ونلحق أقرب موعد متاح."]},
 eOther:["ده بره تخصصنا دلوقتي","بنشتغل على شنجن سياحة وبيزنس لحد 90 يوم، وإقامة الديجيتال نوماد في إسبانيا."],eRes:["بص على إقامة الديجيتال نوماد","مناسبة لو شغلك أو شركتك بره إسبانيا وتقدر تشتغل عن بعد. تفاصيلها في قسم الإقامات."],eEgypt:["بنخدم المصريين والمقيمين في مصر","محتاج باسبور مصري، أو إقامة مصرية سارية لو جنسيتك مختلفة."],eFit:["رحلتك داخل نطاق خدمتنا","النوع المناسب مبدئيًا: "],eWork:"محتاج نشتغل على: إثبات الشغل أو الدخل، لأنه من أساسيات الملف.",eOk:"عندك أساس كويس. الخطوة الجاية مراجعة التفاصيل على واتساب.",
 dCount:(a,b)=>`جهزت ${a} من ${b}`,pick:"اختار تاريخ سفر صحيح الأول.",m:["أول يوم ممكن تقدم فيه","يفضل تكون قدمت قبله","آخر ميعاد للتقديم","يوم السفر"],past:"التاريخ ده عدّى"},
@@ -1262,7 +1263,7 @@ en:{lang:"العربية",choose:"Choose",required:"This field is required",badP
 none:["Answer 3 questions to find out","Travel date, passport, and previous Schengen."],feat:"Featured",catalog:"View catalog",mapPick:c=>`Start your file for ${c}`,empty:"Start typing and your message appears here.",con:"Hi Mundo Gate, I'd like to ask about a visa consultation.",rev:"Hi Mundo Gate, I have a file ready and would like it reviewed.",app:"Hi Mundo Gate, I'd like to ask about appointment assistance.",
 hello:"Hi Mundo Gate, I'd like to know more about preparing a Schengen file.",intro:"Hi Mundo Gate, here are my details for an assessment:",
 l:{full_name:"Name",whatsapp:"WhatsApp",email:"Email",service:"Service",visa_type:"Visa type",country:"Destination",travel_date:"Travel date",travelers_count:"Travelers",prev_schengen:"Previous Schengen",valid_passport:"Valid passport",governorate:"Governorate",notes:"Notes",lead_segment:"Lead segment"},
-v:{full:"Full file",appointment:"Appointment only",review:"File review",consultation:"Consultation",yes:"Yes",no:"No",tourist:"Schengen tourist",business:"Schengen business",digital_nomad_spain:"Spain digital nomad residency"},
+v:{full:"Full file",full_appointment:"Full file + appointment",appointment:"Appointment only",review:"File review",consultation:"Consultation",yes:"Yes",no:"No",tourist:"Schengen tourist",business:"Schengen business",digital_nomad_spain:"Spain digital nomad residency"},
 seg:{"Ready":["Ready to start","You have good time and the basics are in place. Next we review your documents."],"Needs Preparation":["Needs preparation","A few things need sorting first, such as your passport or strengthening the file. Better to start early."],"Urgent":["Urgent","Your trip is close and every day counts. Message us now so we can start your file and go for the earliest available appointment."]},
 eOther:["That's outside our field for now","We handle Schengen tourist and business visas up to 90 days, and Spain's digital nomad residency."],eRes:["Look at the digital nomad residency","It fits if your job or company is outside Spain and you can work remotely. See the Residency section for details."],eEgypt:["We serve Egyptians and residents of Egypt","You need an Egyptian passport, or valid Egyptian residency if you hold another nationality."],eFit:["Your trip fits what we do","Likely visa type: "],eWork:"To work on: proof of job or income, since it's a core part of the file.",eOk:"You have a solid base. Next step is going over the details on WhatsApp.",
 dCount:(a,b)=>`${a} of ${b} ready`,pick:"Choose a valid travel date first.",m:["Earliest you can apply","Aim to have applied by","Last day to apply","Travel day"],past:"This date has passed"}

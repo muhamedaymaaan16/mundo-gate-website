@@ -25,7 +25,7 @@
 
 **Review every year:** Spain's income requirement follows its minimum wage. Search for `2,442` (Arabic and English) when the new figure is published.
 
-**Service:** the form asks which service is needed (full file, appointment only, file review, consultation). It is saved at the start of the notes as `Service: ...`, and the sheet column `Service Needed` reads it with a formula.
+**Service:** the form asks which service is needed (full file, full file + appointment, appointment only, file review, consultation). It is saved at the start of the notes as `Service: ...`, and the sheet column `Service Needed` reads it with a formula.
 
 **Form values:** `visa_type` is `tourist`, `business` or `digital_nomad_spain`. WhatsApp numbers can be Egyptian, or international with a country code. 
 
