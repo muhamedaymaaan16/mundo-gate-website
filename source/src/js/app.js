@@ -47,10 +47,10 @@
     const t = MG.msg[lang], svg = (box, cls, art) => `<svg class="${cls}" viewBox="${box}" aria-hidden="true">${art}</svg>`;
     $("places").replaceChildren(...MG.countries.filter(c => MG.art[c[0]]).map(([v, a], i) => {
       const li = document.createElement("li"), art = MG.art[v];
-      li.dataset.catalog = v.toLowerCase(); li.dataset.r = ""; li.style.setProperty("--i", i % 4);
+      li.dataset.catalog = v.toLowerCase(); li.dataset.r = ""; li.style.setProperty("--i", i % 6);
       li.innerHTML = svg("0 0 30 20", "flag", art.f) + `<a href="#start" data-country="${v}">${lang === "ar" ? a : v}</a>`
         + (v === MG.featured ? `<span class="feat">${t.feat}</span>` : "") + svg("0 0 200 80", "skyline", MG.sky[art.s]) + svg("0 0 120 80", "sketch", art.a)
-        + svg("0 0 28 28", "go", '<circle cx="14" cy="14" r="14"/><path d="M8 14h12M15 9l5 5-5 5"/>') + svg("0 0 24 24", "rays", '<path d="M3 21 1 14M7 7 2 2M21 3l-7-2"/>');
+        + svg("0 0 28 28", "go", '<circle cx="14" cy="14" r="14"/><path d="M8 14h12M15 9l5 5-5 5"/>');
       if (MG.catalogs[v]) { const c = document.createElement("a"); c.className = "cat"; c.href = MG.catalogs[v]; c.textContent = t.catalog; li.append(c); }
       return li;
     }));
