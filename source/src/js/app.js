@@ -68,7 +68,7 @@
     });
   }
   /* Phones have no hover: the card under the finger gets the same look, and it follows the finger while scrolling */
-  const touchable = ".places li,.types a,.other,.faq details";
+  const touchable = ".places li,.types a,.other,.faq details,.btn";
   let held = null, letGo;
   function hold(card) {
     clearTimeout(letGo);

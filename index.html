@@ -68,13 +68,15 @@ button{cursor:pointer;background:none}
 
 /* ---------- Buttons ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:10px 28px;border:2px solid var(--orange);border-radius:12px;background:var(--orange);color:var(--navy);font-weight:600;text-align:center;text-decoration:none;transform:translate(var(--x,0),var(--y,0));transition:transform .35s var(--e),box-shadow .35s var(--e),background .2s,color .2s}
-.btn:active{transform:translate(var(--x,0),var(--y,0)) scale(.97)}
+.btn{-webkit-tap-highlight-color:transparent}
+/* Pressed or under a finger (.touch, set in app.js): the same colours as hover on a laptop */
+.btn:active{transform:translate(var(--x,0),var(--y,0)) scale(.97)}.btn:is(:active,.touch){background:#FF9433}
 .btn.small{white-space:nowrap;min-height:44px;padding:6px 18px;font-size:16px}
-.btn.ghost{border-color:rgb(255 255 255 / .3);color:#fff;gap:10px;font-weight:500}.btn.ghost:not(:hover){background:none}
+.btn.ghost{border-color:rgb(255 255 255 / .3);color:#fff;gap:10px;font-weight:500;background:none}.btn.ghost:is(:active,.touch){background:rgb(255 255 255 / .1)}
 .hero .btn{min-height:58px}.btn.main{font-weight:700;font-size:19px;padding-inline:36px;box-shadow:var(--card-shadow)}
 .wa-icon{width:22px;height:22px;flex:none;fill:#fff}
 .wa-cta .btn{width:100%}#wa-note{margin-top:8px;color:#ffffffb8;font-size:14px;line-height:1.5;text-align:center}#wa-note bdi{display:block;font-variant-numeric:tabular-nums}
-.btn.line{background:none;border-color:var(--slate);border-width:1px}
+.btn.line{background:none;border-color:var(--slate);border-width:1px}.btn.line:is(:active,.touch){background:var(--navy);color:#fff}
 @media(hover:hover) and (pointer:fine){
   .btn:hover{background:#FF9433}
   .btn.ghost:hover{background:rgb(255 255 255 / .1);box-shadow:none}
@@ -1495,7 +1497,7 @@ MG.tools = (() => {
     });
   }
   /* Phones have no hover: the card under the finger gets the same look, and it follows the finger while scrolling */
-  const touchable = ".places li,.types a,.other,.faq details";
+  const touchable = ".places li,.types a,.other,.faq details,.btn";
   let held = null, letGo;
   function hold(card) {
     clearTimeout(letGo);
