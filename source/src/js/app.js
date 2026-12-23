@@ -49,11 +49,21 @@
       const li = document.createElement("li"), art = MG.art[v];
       li.dataset.catalog = v.toLowerCase(); li.dataset.r = ""; li.style.setProperty("--i", i % 4);
       li.innerHTML = svg("0 0 30 20", "flag", art.f) + `<a href="#start" data-country="${v}">${lang === "ar" ? a : v}</a>`
-        + (v === MG.featured ? `<span class="feat">${t.feat}</span>` : "") + svg("0 0 120 80", "sketch", art.a)
-        + '<svg class="hop" viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M4 56Q90-30 196 40"/></svg>';
+        + (v === MG.featured ? `<span class="feat">${t.feat}</span>` : "") + svg("0 0 200 80", "skyline", MG.sky[art.s]) + svg("0 0 120 80", "sketch", art.a)
+        + svg("0 0 28 28", "go", '<circle cx="14" cy="14" r="14"/><path d="M8 14h12M15 9l5 5-5 5"/>') + svg("0 0 24 24", "rays", '<path d="M3 21 1 14M7 7 2 2M21 3l-7-2"/>');
       if (MG.catalogs[v]) { const c = document.createElement("a"); c.className = "cat"; c.href = MG.catalogs[v]; c.textContent = t.catalog; li.append(c); }
       return li;
     }));
+    markCountry();
+  }
+  /* The card of the country chosen in the form keeps the blue "selected" look */
+  function markCountry() {
+    const v = $("lead").elements.country.value;
+    $$("#places [data-country]").forEach(a => {
+      const on = a.dataset.country === v;
+      a.parentNode.classList.toggle("on", on);
+      on ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current");
+    });
   }
   /* Specialisation map: hover or tap a core country, then start its file from the caption */
   let picked = "";
@@ -141,6 +151,7 @@
 
   /* Live badge and WhatsApp preview: the same functions that build the real message */
   function live() {
+    markCountry();
     const t = MG.msg[lang], f = read(), seg = L.qualify(f), started = names.some(n => f[n] && n !== "travelers_count");
     const [head, text] = seg ? t.seg[seg] : t.none, badge = $("badge");
     if ($("badge-t").textContent !== head) {
